@@ -131,7 +131,7 @@
   .tag{font-family:var(--grotesque);font-size:var(--step-1);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);padding:5px 11px;border-radius:999px;border:1px solid var(--hairline);background:var(--paper-2);}
 
   /* gradient fade — cream melts into the ash-black band */
-  .fade-to-dark{width:100vw;margin-left:calc(50% - 50vw);height:clamp(300px,38vw,480px);
+  .fade-to-dark{width:100vw;margin-left:calc(50% - 50vw);height:clamp(120px,12vw,180px);
     background:linear-gradient(to bottom,
       rgba(233,228,215,0) 0%,
       rgba(226,218,202,.18) 12%,
@@ -183,16 +183,34 @@
   .wd-viewall:hover{color:#f2efe6;}
   .wd-viewall .arr{color:var(--coral);}
 
-  .wd-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(330px,1fr);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none;}
+  /* desktop: every case visible — one featured card on top, the rest in a row below */
+  .wd-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;}
+  .wd-card.feature{grid-column:1/-1;flex-direction:row;}
+  .wd-card.feature .wd-art{flex:0 0 min(38%,460px);border-radius:18px 0 0 18px;}
+  .wd-card.feature .wd-card-bottom{border-radius:0 18px 18px 0;padding:clamp(28px,4vw,56px);justify-content:center;}
+  .wd-card.feature .wd-headline{font-size:clamp(var(--step-5),3vw,var(--step-6));max-width:18ch;}
+  .wd-card.feature .wd-sub{font-size:var(--step-3);max-width:46ch;}
+  .wd-card.feature .wd-res{font-size:var(--step-2);}
+  .wd-card.feature .wd-cta{align-self:flex-start;margin-top:20px;}
+  @media (max-width:1100px){.wd-row{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  /* phones: swipeable row, featured card behaves like the others */
+  @media (max-width:720px){
+    .wd-row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(280px,86%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none;}
+    .wd-card.feature{grid-column:auto;flex-direction:column;}
+    .wd-card.feature .wd-art{flex:none;border-radius:18px 18px 0 0;}
+    .wd-card.feature .wd-card-bottom{border-radius:0 0 18px 18px;padding:22px 24px 18px;}
+    .wd-card.feature .wd-headline{font-size:clamp(var(--step-4),2.2vw,var(--step-5));}
+    .wd-card.feature .wd-sub{font-size:var(--step-2);}
+    .wd-card.feature .wd-cta{align-self:flex-end;}
+    .wd-inner .wd-controls{display:flex;}
+  }
   .wd-row::-webkit-scrollbar{display:none;}
   .wd-card{scroll-snap-align:start;background:transparent;border-radius:18px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;}
   .wd-art{position:relative;overflow:hidden;aspect-ratio:886/1064;display:flex;align-items:center;justify-content:center;border-radius:18px 18px 0 0;}
-  .wd-art::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.08);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .3s;z-index:2;border-radius:18px 18px 0 0;}
   .wd-art img,.wd-art video{transition:transform .4s;}
   .wd-art video{width:100%;height:100%;object-fit:cover;object-position:top;display:block;}
-  .wd-card:hover .wd-art video{transform:scale(1.08);}
-  .wd-card:hover .wd-art::after{opacity:1;}
-  .wd-card:hover .wd-art img{transform:scale(1.08);}
+  .wd-card:hover .wd-art video{transform:scale(1.04);}
+  .wd-card:hover .wd-art img{transform:scale(1.04);}
   .wd-art img{width:100%;height:100%;object-fit:cover;object-position:top;}
   .wd-card-bottom{background:var(--paper-2);padding:22px 24px 18px;display:flex;flex-direction:column;border-radius:0 0 18px 18px;}
   .wd-headline{font-family:var(--grotesque);font-style:normal;font-weight:600;font-size:clamp(var(--step-4),2.2vw,var(--step-5));line-height:1.12;letter-spacing:-.01em;color:var(--ink);}
@@ -214,14 +232,13 @@
   .wd-cta .arr{transition:transform .2s;}
   .wd-card:hover .wd-cta .arr{transform:translateX(3px);}
 
-  .wd-controls{display:flex;justify-content:flex-end;align-items:center;gap:14px;margin-top:26px;}
+  .wd-controls{display:none;justify-content:flex-end;align-items:center;gap:14px;margin-top:26px;}
   .wd-dot{width:11px;height:11px;border-radius:50%;background:var(--coral);box-shadow:0 0 14px var(--coral);}
   .wd-nav{width:46px;height:46px;border-radius:50%;border:1px solid rgba(242,239,230,.3);background:transparent;color:#f2efe6;cursor:pointer;display:grid;place-items:center;font-size:var(--step-3);transition:background .2s,transform .2s;}
   .wd-nav:hover{background:rgba(242,239,230,.12);transform:translateY(-2px);}
 
   @media (max-width:880px){
     .wd-head{flex-direction:column;align-items:flex-start;gap:18px;}
-    .wd-row{grid-auto-columns:minmax(280px,86%);}
   }
 
   /* about */
@@ -233,6 +250,7 @@
   .about-lead b{font-style:normal;font-family:var(--grotesque);font-weight:600;color:var(--coral);}
   @media (max-width:520px){.about-lead{margin-bottom:32px;padding-left:18px;}}
   .collab{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px;}
+  .soft-note{font-size:var(--step-2);color:var(--ink-faint);}
   .strengths{margin-top:40px;padding-top:30px;border-top:1px solid var(--hairline);}
   .strengths .lbl{font-family:var(--grotesque);font-size:var(--step-1);letter-spacing:.1em;text-transform:uppercase;color:var(--coral);display:block;margin-bottom:20px;}
   .strengths ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:18px 48px;}
@@ -377,7 +395,7 @@
       <div class="kicker"><span class="dash"></span><span class="label">SENIOR PRODUCT DESIGNER</span></div>
       <h1>I design products people can use<br><span class="it coral">without a second&nbsp;thought</span><span class="dot">.</span></h1>
       <div class="hero-foot">
-        <p class="lead">I'm Rhea, a senior product designer and the sole designer at Digidentity, a regulated identity platform that has created 25M+ verified identities across 180+ nationalities. I lead product design across iOS, Android and web, working with product, engineering, security and compliance to turn security-heavy requirements (verification, recovery, authentication) into flows people can follow the first time, in 8 languages.</p>
+        <p class="lead">I'm Rhea, a senior product designer who makes complex, security-sensitive products easier to understand, navigate and trust. As the sole designer at Digidentity, a regulated identity platform that has created 25M+ verified identities across 180+ nationalities, I lead product design across iOS, Android and web, working with product, engineering, security and compliance on journeys like account recovery, account switching and ID verification, in 8 languages.</p>
         <div class="actions">
           <a href="#work" class="btn btn-coral">View selected work →</a>
           <a href="#contact" class="link-tert">Get in touch</a>
@@ -388,18 +406,18 @@
     <div class="proof" aria-label="Selected outcomes">
       <a href="case-account-recovery.html">
         <span class="pn">86%</span>
-        <span class="pt">of users recovered their account without calling the service desk in the first month after launch, up from 0%.</span>
+        <span class="pt">of users completed recovery without contacting the service desk, up from 0%. First month after launch (Sep–Oct 2026), reported by the service desk.</span>
         <span class="pc">Account Recovery →</span>
       </a>
       <a href="case-account-switcher.html">
         <span class="pn">≈0</span>
-        <span class="pt">support tickets about switching accounts, and 60% fewer wrong-account logins.</span>
+        <span class="pt">Zendesk tickets from people who didn't know how to switch accounts, a regular ticket category before launch.</span>
         <span class="pc">Account Switcher →</span>
       </a>
-      <a href="case-nfc-id-flow.html">
-        <span class="pn">−80%</span>
-        <span class="pt">UI-related errors in an in-house ID scan, tracked across 210K+ live sessions.</span>
-        <span class="pc">NFC ID Verification →</span>
+      <a href="case-single-pin.html">
+        <span class="pn">300K+</span>
+        <span class="pt">wallet users moved to one PIN per account on credential renewal, with no forced reset.</span>
+        <span class="pc">Single PIN →</span>
       </a>
     </div>
   </section>
@@ -407,18 +425,13 @@
   <!-- DOMAIN MARQUEE -->
   <div class="domains" aria-hidden="true">
     <div class="track">
-      <span>Digital Identity<b>·</b> Regulated Products <b>·</b> Multilingual (8 langs) <b>·</b> Native Mobile <b>·</b> Web + Mobile <b>·</b> Design Systems <b>·</b> Sole Designer / Cross-functional Lead <b>·</b>&nbsp;</span>
-      <span aria-hidden="true">Digital Identity<b>·</b> Regulated Products <b>·</b> Multilingual (8 langs) <b>·</b> Native Mobile <b>·</b> Web + Mobile <b>·</b> Design Systems <b>·</b> Sole Designer / Cross-functional Lead <b>·</b>&nbsp;</span>
+      <span>Digital Identity <b>·</b> Regulated Products <b>·</b> Multilingual (8 langs) <b>·</b> Native Mobile <b>·</b> Web + Mobile <b>·</b> Design Systems <b>·</b> Sole Designer / Cross-functional Lead <b>·</b>&nbsp;</span>
+      <span aria-hidden="true">Digital Identity <b>·</b> Regulated Products <b>·</b> Multilingual (8 langs) <b>·</b> Native Mobile <b>·</b> Web + Mobile <b>·</b> Design Systems <b>·</b> Sole Designer / Cross-functional Lead <b>·</b>&nbsp;</span>
     </div>
   </div>
 
   <!-- GRADIENT FADE — cream into black -->
-  <div class="fade-to-dark">
-    <a href="#work" class="scroll-cue" aria-label="Scroll to selected work">
-      <span>Scroll</span>
-      <svg viewBox="0 0 20 38" aria-hidden="true"><line x1="10" y1="1" x2="10" y2="29"/><path d="M3 23l7 7 7-7"/></svg>
-    </a>
-  </div>
+  <div class="fade-to-dark" aria-hidden="true"></div>
 
   <!-- SELECTED WORK — dark band -->
   <section id="work" class="work-dark">
@@ -435,14 +448,14 @@
       <div class="wd-row" id="wdRow">
 
         <!-- Card 1: Account Recovery -->
-        <a class="wd-card" href="case-account-recovery.html">
+        <a class="wd-card feature" href="case-account-recovery.html">
           <div class="wd-art" style="background:#7A101C;">
             <img loading="lazy" decoding="async" src="thumb-recovery.webp" alt="Account Recovery screens">
           </div>
           <div class="wd-card-bottom">
             <h3 class="wd-headline">Getting users back into their own identity</h3>
-            <p class="wd-sub">Four fragmented, web-only flows became one self-serve native journey, without loosening security.</p>
-            <p class="wd-res">86% self-serve · up from 0%</p>
+            <p class="wd-sub">Four fragmented recovery flows that bounced people between web and app became one self-serve native journey, without loosening security.</p>
+            <p class="wd-res">86% self-serve in the first month · up from 0%</p>
             <span class="wd-cta">READ <span class="arr">&rarr;</span></span>
           </div>
         </a>
@@ -460,6 +473,18 @@
           </div>
         </a>
 
+        <!-- Card: V7 Design System — hidden until the case study is public; position 3 in the order (remove this comment wrapper to restore)
+                <a class="wd-card" href="case-design-system.html">
+          <div class="wd-art" style="background:#c9952b;">
+            <img loading="lazy" decoding="async" src="thumb-design-system.svg" alt="V7 design system — cross-platform components">
+          </div>
+          <div class="wd-card-bottom">
+            <h3 class="wd-headline">Keeping three platforms honest with one system</h3>
+            <span class="wd-cta">READ <span class="arr">&rarr;</span></span>
+          </div>
+        </a>
+        -->
+
         <!-- Card 3: NFC ID Flow (animation) -->
         <a class="wd-card" href="case-nfc-id-flow.html">
           <div class="wd-art" style="background:#5090A8;">
@@ -468,7 +493,7 @@
           <div class="wd-card-bottom">
             <h3 class="wd-headline">Animating the way through an ID scan</h3>
             <p class="wd-sub">Replacing a third-party NFC SDK with an owned, guided scan for passport, ID and licence.</p>
-            <p class="wd-res">−80% UI errors · −25% abandonment</p>
+            <p class="wd-res">In-house · iOS + Android · 3 document types</p>
             <span class="wd-cta">READ <span class="arr">&rarr;</span></span>
           </div>
         </a>
@@ -499,17 +524,6 @@
           </div>
         </a>
 
-        <!-- Card: V7 Design System — hidden until the case study is public (remove this comment wrapper to restore)
-                <a class="wd-card" href="case-design-system.html">
-          <div class="wd-art" style="background:#c9952b;">
-            <img loading="lazy" decoding="async" src="thumb-design-system.svg" alt="V7 design system — cross-platform components">
-          </div>
-          <div class="wd-card-bottom">
-            <h3 class="wd-headline">Keeping three platforms honest with one system</h3>
-            <span class="wd-cta">READ <span class="arr">&rarr;</span></span>
-          </div>
-        </a>
-        -->
 
       </div>
 
@@ -543,11 +557,11 @@
     <p class="about-lead">With a large appetite for learning, I find the interplay of <b>design, psychology and technology</b> extremely intriguing.</p>
     <div class="about">
       <div>
-        <p class="philosophy">I work at the intersection of <b>trust</b> and usability, turning complex problems into experiences that feel clear, effortless, and genuinely usable for everyone.</p>
+        <p class="philosophy">I work where <b>trust</b> meets usability: making complex systems clear enough to use the first time.</p>
       </div>
       <div>
-        <p>As the sole designer on complex, regulated products, I lead through collaboration, working directly with PMs, engineers, security and compliance, the service desk, and QA to make the right trade-offs between hard constraints and the user experience.</p>
-        <p>I believe the best design comes from understanding constraints deeply enough to design <em>within</em> them gracefully, rather than fighting against them. It's grounded in research, testing, and iteration. I own the design system, ship across three platforms, and write copy that survives translation into eight languages.</p>
+        <p>As the sole designer on regulated products, I work directly with product, engineering, security and compliance, the service desk and QA, and design <em>within</em> hard constraints rather than around them. I own the design system across three platforms and write copy that holds up in eight languages. Outside work, I mentor designers one-to-one through ADPList.</p>
+        <p class="soft-note">I also use AI-assisted workflows, such as Claude Code with the Figma MCP, for design-system and handoff work.</p>
         <div class="collab">
           <span class="tag">Product</span><span class="tag">Engineering</span><span class="tag">Security &amp; Compliance</span><span class="tag">Service Desk</span><span class="tag">QA</span>
         </div>
@@ -556,10 +570,10 @@
     <div class="strengths">
       <span class="lbl">How that shows up in the work</span>
       <ul>
-        <li><b>Product thinking.</b> I phase work to match real capacity, like fixing web recovery first while the native flow was built, and I validate direction with surveys and workshops when user testing isn't possible.</li>
-        <li><b>Interaction design for complex flows.</b> Five recovery scenarios routed into three clear paths, and error states that always offer a next step, supported by my illustration and motion background.</li>
-        <li><b>Systems thinking.</b> I own the design system across iOS, Android and web, and build features as reusable patterns, like one scan pattern for three document types.</li>
-        <li><b>Technical and regulatory collaboration.</b> Fluent in eIDAS, eHerkenning and qualified signatures. I work through specs, edge cases and design QA with engineering, security and compliance.</li>
+        <li><b>Product thinking.</b> Phasing work to real capacity, and validating direction with workshops, surveys and service-desk UAT when user testing isn't possible.</li>
+        <li><b>Interaction design.</b> Five recovery scenarios routed into three clear paths, with error states that always offer a next step.</li>
+        <li><b>Systems thinking.</b> One design system across iOS, Android and web; one scan pattern for three document types.</li>
+        <li><b>Regulatory collaboration.</b> Fluent in eIDAS, eHerkenning and qualified signatures; specs, edge cases and design QA with engineering and security.</li>
       </ul>
     </div>
   </section>
@@ -761,7 +775,7 @@ if(cvS){
       e.target.style.transitionDelay=(Math.max(0,i)*60)+'ms';
       e.target.classList.add('in'); io.unobserve(e.target);
     });
-  },{threshold:.2});
+  },{threshold:.05});
   cards.forEach(function(c){io.observe(c);});
 })();
 </script>
